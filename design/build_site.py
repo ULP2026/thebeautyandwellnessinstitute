@@ -567,6 +567,55 @@ def build(src, out, url):
     print(out, len(html.encode()), 'bytes; manifest entries left', len(man))
 
 
+# The shop: a preview page, not linked from the rest of the site and kept out
+# of search until it launches. This export renders directly (no bundler
+# manifest), so its images are pulled out of the data: URIs instead.
+STORE = ('TBWI-Store.html', 'store.html', '/store')
+IMG_URI_RE = re.compile(r'data:image/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)')
+
+
+def build_store(src, out, url):
+    t = open(os.path.join(CANVAS, src), encoding='utf-8').read()
+
+    def sub(old, new, count):
+        nonlocal t
+        assert t.count(old) == count, ('store', old[:60], t.count(old))
+        t = t.replace(old, new)
+
+    # Links: other pages by clean URL; appointment links go to the
+    # homepage's "Start your wellness journey" survey.
+    sub('href="TBWI-Home.html#treatments"', 'href="/#treatments"', 1)
+    sub('href="TBWI-Home.html"', 'href="/"', 2)
+    sub('href="TBWI-Privacy-Policy.html"', 'href="/privacy-policy"', 1)
+    sub('href="TBWI-Medical-Disclaimer.html"', 'href="/medical-disclaimer"', 1)
+    sub('href="%s" target="_blank" rel="noopener"' % JOTFORM_URL, 'href="/#book"', 2)
+    assert 'TBWI-' not in re.sub(r'<title>.*?</title>', '', t).replace('TBWI-logo', ''), 'store links'
+    # Name style, as on the other pages.
+    sub('curated by Dr. Pamela Chapman, DO, DABOM,', 'curated by Pamela Chapman, DO, DABOM,', 1)
+    sub('selected by Dr. Pamela Chapman, DO, DABOM,', 'selected by Pamela Chapman, DO, DABOM,', 1)
+    sub('alt="Dr. Pamela Chapman"', 'alt="Pamela Chapman, DO, DABOM"', 1)
+    # Preview only: out of search, with the usual head tags.
+    desc = DESC_RE.search(t).group(1)
+    tags, _, _ = head('<title>%s</title>' % re.search(r'<title>(.*?)</title>', t, re.S).group(1)
+                      + '<meta name="description" content="%s">' % desc, url)
+    sub('<meta name="description" content="%s">' % desc,
+        '<meta name="robots" content="noindex, nofollow">\n  <meta name="description" content="%s">\n  %s'
+        % (desc, tags.rstrip('\n').replace('\n', '\n  ')), 1)
+
+    outdir = os.path.join(ROOT, 'assets', 'site')
+    os.makedirs(outdir, exist_ok=True)
+
+    def img(m):
+        b = base64.b64decode(m.group(2))
+        name = '%s.%s' % (hashlib.sha256(b).hexdigest()[:16], 'jpg' if m.group(1) == 'jpeg' else m.group(1))
+        open(os.path.join(outdir, name), 'wb').write(b)
+        return '/assets/site/' + name
+    t, n = IMG_URI_RE.subn(img, t)
+    open(os.path.join(ROOT, out), 'w', encoding='utf-8').write(t)
+    print(out, len(t.encode()), 'bytes;', n, 'images moved to assets/site')
+
+
 if __name__ == '__main__':
     for src, (out, url) in PAGES.items():
         build(src, out, url)
+    build_store(*STORE)
