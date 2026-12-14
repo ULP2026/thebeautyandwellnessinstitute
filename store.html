@@ -2243,15 +2243,34 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     a:hover { color: var(--sage-600); }
     ::selection { background: var(--sage-200); color: var(--ink-900); }
     [data-carousel]::-webkit-scrollbar { display: none; }
-    [data-pcard]:hover [data-pimg] { transform: scale(1.05); }
+    [data-pimg] { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+    [data-pcard]:hover [data-pimg], [data-pcard]:focus-visible [data-pimg] { transform: scale(1.06); }
+    [data-pcard]:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    [data-pcard]:focus-visible { outline: 2px solid var(--teal-700); outline-offset: 3px; }
+    [data-pview] { opacity: 0; transform: translate(-50%, 8px); transition: opacity 0.35s var(--ease-standard), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    [data-pcard]:hover [data-pview], [data-pcard]:focus-visible [data-pview] { opacity: 1; transform: translate(-50%, 0); }
+    [data-car-btn] { transition: opacity 0.3s var(--ease-standard), background 220ms var(--ease-standard), transform 220ms var(--ease-standard) !important; }
+    [data-car-btn]:hover { transform: scale(1.06); }
+    [data-bag-btn]:active { transform: scale(0.9); }
+    [data-bag-count] { animation: stBump 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes stBump { 0% { transform: scale(0.4); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+    [data-dr-in] { opacity: 0; transform: translateX(18px); transition: opacity 0.45s var(--ease-standard), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    [data-drawer][data-open="1"] [data-dr-in] { opacity: 1; transform: none; transition-delay: 0.18s; }
+    [data-qv-panel] { transform: translate(-50%, calc(-50% + 24px)) scale(0.97); }
+    [data-qv-panel][data-show="1"] { transform: translate(-50%, -50%); }
+    [data-qv-panel] details > summary { list-style: none; cursor: pointer; }
+    [data-qv-panel] details > summary::-webkit-details-marker { display: none; }
+    [data-qv-panel] details > summary svg { transition: transform 0.3s var(--ease-standard); }
+    [data-qv-panel] details[open] > summary svg { transform: rotate(180deg); }
+    @media (prefers-reduced-motion: reduce) { [data-pimg], [data-pview], [data-dr-in], [data-drawer], [data-qv-panel] { transition: none !important; } [data-bag-count] { animation: none; } }
     [data-rev-track]:hover, [data-gal-track]:hover { animation-play-state: paused; }
     @keyframes stLoaderIn { from { opacity: 0; transform: translateY(18px); clip-path: inset(100% 0 0 0); } to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); } }
     @keyframes stMarquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
     @keyframes stFloat { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
-    @media (min-width: 1180px) {
-      [data-car-ctl] { display: none !important; }
-    }
     @media (max-width: 1000px) {
+      [data-pcard] { flex-basis: calc((100% - 18px) / 2) !important; }
+      [data-qv-grid] { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: 'img' 'buy' 'info' !important; gap: 20px !important; }
+      [data-qv-buy] { position: static !important; }
       [data-hdr-nav] { visibility: hidden !important; }
       [data-hdr-search] { display: none !important; }
       [data-feat] { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; }
@@ -2265,7 +2284,14 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       [data-sec] { padding-top: 64px !important; padding-bottom: 64px !important; }
       [data-hero-copy] { padding-left: 22px !important; padding-right: 22px !important; padding-bottom: 56px !important; padding-top: 120px !important; }
       [data-hdr] { left: 12px !important; right: 12px !important; top: 12px !important; }
-      [data-pcard] { flex-basis: 76vw !important; }
+      [data-logo-light], [data-logo-dark], [data-hdr-pill] > a[href="#top"] { height: 60px !important; }
+      [data-pcard] { flex-basis: 80vw !important; min-width: 0 !important; }
+      [data-car-btn="prev"] { left: -8px !important; }
+      [data-car-btn="next"] { right: -8px !important; }
+      [data-qv-panel] { left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; width: 100% !important; max-height: 92vh !important; border-radius: 24px 24px 0 0 !important; transform: translateY(48px) !important; }
+      [data-qv-panel][data-show="1"] { transform: none !important; }
+      [data-qv-grid] { padding: 68px 20px 24px !important; }
+      [data-qv-note] { padding: 0 20px 24px !important; }
       [data-statement] { padding: 32px 24px !important; min-height: 460px !important; }
       [data-drawer] { width: 100vw !important; border-radius: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important; }
       [data-sec-head] { flex-direction: column !important; align-items: flex-start !important; }
@@ -2282,24 +2308,24 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 
   <!-- ============ HEADER ============ -->
   <header data-hdr="" style="position:fixed; top:18px; left:24px; right:24px; z-index:40; display:flex; justify-content:center; pointer-events:none">
-    <div data-hdr-pill="" style="pointer-events:auto; width:100%; max-width:1240px; display:grid; grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); align-items:center; gap:20px; padding:10px 12px 10px 26px; border-radius:999px; background:rgba(27,36,32,0.38); border:1px solid rgba(247,244,237,0.16); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); color:#F5F2EA; transition:background 0.4s var(--ease-standard), color 0.4s var(--ease-standard), border-color 0.4s var(--ease-standard), box-shadow 0.4s var(--ease-standard)">
+    <div data-hdr-pill="" style="pointer-events:auto; width:100%; max-width:1240px; display:grid; grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); align-items:center; gap:20px; padding:6px 12px 6px 26px; border-radius:999px; background:rgba(27,36,32,0.38); border:1px solid rgba(247,244,237,0.16); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); color:#F5F2EA; transition:background 0.4s var(--ease-standard), color 0.4s var(--ease-standard), border-color 0.4s var(--ease-standard), box-shadow 0.4s var(--ease-standard)">
       <nav data-hdr-nav="" style="display:flex; align-items:center; gap:28px">
         <a href="#shop" style="font-weight:500; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:inherit; text-decoration:none">Shop</a>
         <a href="/" style="font-weight:500; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:inherit; text-decoration:none">The Clinic</a>
       </nav>
-      <a href="#top" aria-label="TBWI Shop home" style="grid-column:2; position:relative; display:block; height:46px; width:auto">
-        <img data-logo-light="" src="/assets/site/802e2ad59f99c4ac.png" alt="The Beauty and Wellness Institute" style="height:46px; width:auto; display:block; transition:opacity 0.4s var(--ease-standard)">
-        <img data-logo-dark="" src="/assets/site/d8cd485457c79755.png" alt="" style="position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); height:52px; width:auto; display:block; opacity:0; transition:opacity 0.4s var(--ease-standard)">
+      <a href="#top" aria-label="TBWI Shop home" style="grid-column:2; position:relative; display:block; height:74px; width:auto">
+        <img data-logo-light="" src="/assets/site/802e2ad59f99c4ac.png" alt="The Beauty and Wellness Institute" style="height:74px; filter:drop-shadow(0 1px 1px rgba(20,28,26,0.6)) drop-shadow(0 2px 8px rgba(20,28,26,0.35)); width:auto; display:block; transition:opacity 0.4s var(--ease-standard)">
+        <img data-logo-dark="" src="/assets/site/79031f924f0e151b.png" alt="" style="position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); height:74px; width:auto; display:block; opacity:0; transition:opacity 0.4s var(--ease-standard)">
       </a>
       <div style="grid-column:3; display:flex; align-items:center; justify-content:flex-end; gap:8px">
         <label data-hdr-search="" style="display:flex; align-items:center; gap:8px; padding:9px 16px; border-radius:999px; background:rgba(247,244,237,0.14); border:1px solid rgba(247,244,237,0.12); cursor:text">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
           <input type="search" placeholder="Search products" aria-label="Search products" style="width:150px; border:none; outline:none; background:transparent; color:inherit; font-family:var(--font-body); font-size:13px">
         </label>
-        <button type="button" onClick="{{ openCart }}" aria-label="Open bag" style="position:relative; width:42px; height:42px; border-radius:50%; border:none; cursor:pointer; background:rgba(247,244,237,0.14); color:inherit; display:inline-flex; align-items:center; justify-content:center; transition:background 220ms var(--ease-standard)" style-hover="background:rgba(201,168,106,0.35)">
+        <button type="button" data-bag-btn="" onClick="{{ openCart }}" aria-label="Open bag" style="position:relative; width:42px; height:42px; border-radius:50%; border:none; cursor:pointer; background:rgba(247,244,237,0.14); color:inherit; display:inline-flex; align-items:center; justify-content:center; transition:background 220ms var(--ease-standard), transform 220ms var(--ease-standard)" style-hover="background:rgba(201,168,106,0.35)">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>
           <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ false }}">
-            <span style="position:absolute; top:-2px; right:-2px; min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:#C9A86A; color:#1B2420; font-weight:600; font-size:10.5px; display:inline-flex; align-items:center; justify-content:center">{{ cartCount }}</span>
+            <span data-bag-count="" key="{{ cartCount }}" style="position:absolute; top:-2px; right:-2px; min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:#C9A86A; color:#1B2420; font-weight:600; font-size:10.5px; display:inline-flex; align-items:center; justify-content:center">{{ cartCount }}</span>
           </sc-if>
         </button>
         <a href="/#book" aria-label="Request an appointment" style="width:42px; height:42px; border-radius:50%; background:rgba(247,244,237,0.14); color:inherit; display:inline-flex; align-items:center; justify-content:center; transition:background 220ms var(--ease-standard)" style-hover="background:rgba(201,168,106,0.35)">
@@ -2351,14 +2377,15 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       <div style="position:relative; margin-top:44px">
         <div data-carousel="" style="display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; padding:4px 2px 6px">
 
-          <article data-pcard="" data-reveal="0" style="flex:0 0 calc((100% - 72px) / 5); min-width:200px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FBFAF6; border:1px solid var(--border-subtle); border-radius:22px; padding:10px; transition:box-shadow 320ms var(--ease-standard), transform 320ms var(--ease-standard)" style-hover="box-shadow:var(--shadow-lg); transform:translateY(-3px)">
-            <div style="position:relative; aspect-ratio:4 / 4.6; border-radius:16px; overflow:hidden; background:#FFFFFF">
-              <img data-pimg="" src="/assets/site/d3ec1049e3427dbb.jpg" alt="Vitamin D3 5000 + K by Metagenics" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; transition:transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)">
+          <article data-pcard="" data-reveal="0" data-id="d3" onClick="{{ openProduct }}" tabindex="0" role="button" aria-label="View details for Vitamin D3 5000 + K" style="flex:0 0 calc((100% - 36px) / 3); min-width:250px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FBFAF6; border:1px solid var(--border-subtle); border-radius:22px; padding:10px; cursor:pointer; transition:box-shadow 320ms var(--ease-standard), transform 320ms var(--ease-standard)">
+            <div data-pimg-box="" style="position:relative; aspect-ratio:4 / 4.1; border-radius:16px; overflow:hidden; background:#FFFFFF">
+              <img data-pimg="" src="/assets/site/a431485251b35956.jpg" alt="Vitamin D3 5000 + K by Metagenics" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block">
               <span style="position:absolute; top:12px; left:12px; padding:4px 12px; border-radius:999px; background:var(--sage-100); font-family:var(--font-display); font-style:italic; font-weight:500; font-size:0.95rem; color:var(--ink-900)">No. 1</span>
+              <span data-pview="" style="position:absolute; left:50%; bottom:14px; padding:7px 16px; border-radius:999px; background:rgba(38,48,45,0.9); color:#F5F2EA; font-weight:500; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; white-space:nowrap">Quick view</span>
             </div>
             <div style="padding:16px 8px 6px; display:flex; flex-direction:column; gap:8px; flex:1">
               <span style="font-weight:500; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--teal-700)">Metagenics</span>
-              <h3 style="margin:0; font-family:var(--font-display); font-weight:600; font-size:1.2rem; line-height:1.2">Vitamin D3 5000 + K</h3>
+              <h3 style="margin:0; font-family:var(--font-display); font-weight:600; font-size:1.25rem; line-height:1.2">Vitamin D3 5000 + K</h3>
               <div style="display:flex; align-items:center; gap:6px"><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--ink-900); font-size:11px; color:var(--ink-900)">60 softgels</span></div>
               <p style="margin:0; font-weight:300; font-size:0.86rem; line-height:1.5; color:var(--ink-500)">Vitamin D3 paired with vitamin K in one daily softgel.</p>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:10px">
@@ -2368,14 +2395,15 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
             </div>
           </article>
 
-          <article data-pcard="" data-reveal="80" style="flex:0 0 calc((100% - 72px) / 5); min-width:200px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FBFAF6; border:1px solid var(--border-subtle); border-radius:22px; padding:10px; transition:box-shadow 320ms var(--ease-standard), transform 320ms var(--ease-standard)" style-hover="box-shadow:var(--shadow-lg); transform:translateY(-3px)">
-            <div style="position:relative; aspect-ratio:4 / 4.6; border-radius:16px; overflow:hidden; background:#FFFFFF">
-              <img data-pimg="" src="/assets/site/8dc6437f9f8d3e83.jpg" alt="OptiMag Neuro (Magnesium) by XYMOGEN" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; transition:transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)">
+          <article data-pcard="" data-reveal="80" data-id="optimag" onClick="{{ openProduct }}" tabindex="0" role="button" aria-label="View details for OptiMag Neuro (Magnesium)" style="flex:0 0 calc((100% - 36px) / 3); min-width:250px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FBFAF6; border:1px solid var(--border-subtle); border-radius:22px; padding:10px; cursor:pointer; transition:box-shadow 320ms var(--ease-standard), transform 320ms var(--ease-standard)">
+            <div data-pimg-box="" style="position:relative; aspect-ratio:4 / 4.1; border-radius:16px; overflow:hidden; background:#FFFFFF">
+              <img data-pimg="" src="/assets/site/4fc39552c03f23c9.jpg" alt="OptiMag Neuro (Magnesium) by XYMOGEN" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block">
               <span style="position:absolute; top:12px; left:12px; padding:4px 12px; border-radius:999px; background:var(--sage-100); font-family:var(--font-display); font-style:italic; font-weight:500; font-size:0.95rem; color:var(--ink-900)">No. 2</span>
+              <span data-pview="" style="position:absolute; left:50%; bottom:14px; padding:7px 16px; border-radius:999px; background:rgba(38,48,45,0.9); color:#F5F2EA; font-weight:500; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; white-space:nowrap">Quick view</span>
             </div>
             <div style="padding:16px 8px 6px; display:flex; flex-direction:column; gap:8px; flex:1">
               <span style="font-weight:500; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--teal-700)">XYMOGEN</span>
-              <h3 style="margin:0; font-family:var(--font-display); font-weight:600; font-size:1.2rem; line-height:1.2">OptiMag Neuro (Magnesium)</h3>
+              <h3 style="margin:0; font-family:var(--font-display); font-weight:600; font-size:1.25rem; line-height:1.2">OptiMag Neuro (Magnesium)</h3>
               <div style="display:flex; align-items:center; gap:6px"><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--ink-900); font-size:11px; color:var(--ink-900)">90 capsules</span></div>
               <p style="margin:0; font-weight:300; font-size:0.86rem; line-height:1.5; color:var(--ink-500)">Magnesium L-threonate (Magtein) capsules.</p>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:10px">
@@ -2385,14 +2413,15 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
             </div>
           </article>
 
-          <article data-pcard="" data-reveal="160" style="flex:0 0 calc((100% - 72px) / 5); min-width:200px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FBFAF6; border:1px solid var(--border-subtle); border-radius:22px; padding:10px; transition:box-shadow 320ms var(--ease-standard), transform 320ms var(--ease-standard)" style-hover="box-shadow:var(--shadow-lg); transform:translateY(-3px)">
-            <div style="position:relative; aspect-ratio:4 / 4.6; border-radius:16px; overflow:hidden; background:#FFFFFF">
-              <img data-pimg="" src="/assets/site/ddf8b81b4815e321.jpg" alt="Cellular Longevity PRO, Mitopure (Urolithin A) by Timeline" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; transition:transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)">
+          <article data-pcard="" data-reveal="160" data-id="mitopure" onClick="{{ openProduct }}" tabindex="0" role="button" aria-label="View details for Cellular Longevity PRO, Mitopure (Urolithin A)" style="flex:0 0 calc((100% - 36px) / 3); min-width:250px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FBFAF6; border:1px solid var(--border-subtle); border-radius:22px; padding:10px; cursor:pointer; transition:box-shadow 320ms var(--ease-standard), transform 320ms var(--ease-standard)">
+            <div data-pimg-box="" style="position:relative; aspect-ratio:4 / 4.1; border-radius:16px; overflow:hidden; background:#FFFFFF">
+              <img data-pimg="" src="/assets/site/61bd9ff0f291f43b.jpg" alt="Cellular Longevity PRO, Mitopure (Urolithin A) by Timeline" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block">
               <span style="position:absolute; top:12px; left:12px; padding:4px 12px; border-radius:999px; background:var(--sage-100); font-family:var(--font-display); font-style:italic; font-weight:500; font-size:0.95rem; color:var(--ink-900)">No. 3</span>
+              <span data-pview="" style="position:absolute; left:50%; bottom:14px; padding:7px 16px; border-radius:999px; background:rgba(38,48,45,0.9); color:#F5F2EA; font-weight:500; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; white-space:nowrap">Quick view</span>
             </div>
             <div style="padding:16px 8px 6px; display:flex; flex-direction:column; gap:8px; flex:1">
               <span style="font-weight:500; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--teal-700)">Timeline</span>
-              <h3 style="margin:0; font-family:var(--font-display); font-weight:600; font-size:1.2rem; line-height:1.2">Cellular Longevity PRO, Mitopure (Urolithin A)</h3>
+              <h3 style="margin:0; font-family:var(--font-display); font-weight:600; font-size:1.25rem; line-height:1.2">Cellular Longevity PRO, Mitopure (Urolithin A)</h3>
               <div style="display:flex; align-items:center; gap:6px"><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--ink-900); font-size:11px; color:var(--ink-900)">60 capsules</span></div>
               <p style="margin:0; font-weight:300; font-size:0.86rem; line-height:1.5; color:var(--ink-500)">Mitopure Urolithin A in an easy daily capsule.</p>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:10px">
@@ -2402,14 +2431,15 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
             </div>
           </article>
 
-          <article data-pcard="" data-reveal="240" style="flex:0 0 calc((100% - 72px) / 5); min-width:200px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FBFAF6; border:1px solid var(--border-subtle); border-radius:22px; padding:10px; transition:box-shadow 320ms var(--ease-standard), transform 320ms var(--ease-standard)" style-hover="box-shadow:var(--shadow-lg); transform:translateY(-3px)">
-            <div style="position:relative; aspect-ratio:4 / 4.6; border-radius:16px; overflow:hidden; background:#FFFFFF">
-              <img data-pimg="" src="/assets/site/384e9acea88b62dd.jpg" alt="Ultimate Omega Mini by Nordic Naturals" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; transition:transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)">
+          <article data-pcard="" data-reveal="240" data-id="omega" onClick="{{ openProduct }}" tabindex="0" role="button" aria-label="View details for Ultimate Omega Mini" style="flex:0 0 calc((100% - 36px) / 3); min-width:250px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FBFAF6; border:1px solid var(--border-subtle); border-radius:22px; padding:10px; cursor:pointer; transition:box-shadow 320ms var(--ease-standard), transform 320ms var(--ease-standard)">
+            <div data-pimg-box="" style="position:relative; aspect-ratio:4 / 4.1; border-radius:16px; overflow:hidden; background:#FFFFFF">
+              <img data-pimg="" src="/assets/site/14af726c4f8a1746.jpg" alt="Ultimate Omega Mini by Nordic Naturals" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block">
               <span style="position:absolute; top:12px; left:12px; padding:4px 12px; border-radius:999px; background:var(--sage-100); font-family:var(--font-display); font-style:italic; font-weight:500; font-size:0.95rem; color:var(--ink-900)">No. 4</span>
+              <span data-pview="" style="position:absolute; left:50%; bottom:14px; padding:7px 16px; border-radius:999px; background:rgba(38,48,45,0.9); color:#F5F2EA; font-weight:500; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; white-space:nowrap">Quick view</span>
             </div>
             <div style="padding:16px 8px 6px; display:flex; flex-direction:column; gap:8px; flex:1">
               <span style="font-weight:500; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--teal-700)">Nordic Naturals</span>
-              <h3 style="margin:0; font-family:var(--font-display); font-weight:600; font-size:1.2rem; line-height:1.2">Ultimate Omega Mini</h3>
+              <h3 style="margin:0; font-family:var(--font-display); font-weight:600; font-size:1.25rem; line-height:1.2">Ultimate Omega Mini</h3>
               <div style="display:flex; align-items:center; gap:6px"><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--ink-900); font-size:11px; color:var(--ink-900)">60 softgels</span></div>
               <p style="margin:0; font-weight:300; font-size:0.86rem; line-height:1.5; color:var(--ink-500)">Concentrated EPA and DHA omega-3 in small, easy-to-swallow softgels.</p>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:10px">
@@ -2419,14 +2449,15 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
             </div>
           </article>
 
-          <article data-pcard="" data-reveal="320" style="flex:0 0 calc((100% - 72px) / 5); min-width:200px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FBFAF6; border:1px solid var(--border-subtle); border-radius:22px; padding:10px; transition:box-shadow 320ms var(--ease-standard), transform 320ms var(--ease-standard)" style-hover="box-shadow:var(--shadow-lg); transform:translateY(-3px)">
-            <div style="position:relative; aspect-ratio:4 / 4.6; border-radius:16px; overflow:hidden; background:#FFFFFF">
-              <img data-pimg="" src="/assets/site/4bfa87643fcb4d4e.jpg" alt="Creatine + Collagen, Unflavored by Ancient Nutrition" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; transition:transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)">
+          <article data-pcard="" data-reveal="320" data-id="creatine" onClick="{{ openProduct }}" tabindex="0" role="button" aria-label="View details for Creatine + Collagen, Unflavored" style="flex:0 0 calc((100% - 36px) / 3); min-width:250px; scroll-snap-align:start; display:flex; flex-direction:column; background:#FBFAF6; border:1px solid var(--border-subtle); border-radius:22px; padding:10px; cursor:pointer; transition:box-shadow 320ms var(--ease-standard), transform 320ms var(--ease-standard)">
+            <div data-pimg-box="" style="position:relative; aspect-ratio:4 / 4.1; border-radius:16px; overflow:hidden; background:#FFFFFF">
+              <img data-pimg="" src="/assets/site/19b69fb459a3ccfe.jpg" alt="Creatine + Collagen, Unflavored by Ancient Nutrition" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block">
               <span style="position:absolute; top:12px; left:12px; padding:4px 12px; border-radius:999px; background:var(--sage-100); font-family:var(--font-display); font-style:italic; font-weight:500; font-size:0.95rem; color:var(--ink-900)">No. 5</span>
+              <span data-pview="" style="position:absolute; left:50%; bottom:14px; padding:7px 16px; border-radius:999px; background:rgba(38,48,45,0.9); color:#F5F2EA; font-weight:500; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; white-space:nowrap">Quick view</span>
             </div>
             <div style="padding:16px 8px 6px; display:flex; flex-direction:column; gap:8px; flex:1">
               <span style="font-weight:500; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--teal-700)">Ancient Nutrition</span>
-              <h3 style="margin:0; font-family:var(--font-display); font-weight:600; font-size:1.2rem; line-height:1.2">Creatine + Collagen, Unflavored</h3>
+              <h3 style="margin:0; font-family:var(--font-display); font-weight:600; font-size:1.25rem; line-height:1.2">Creatine + Collagen, Unflavored</h3>
               <div style="display:flex; align-items:center; gap:6px"><span style="padding:3px 10px; border-radius:999px; border:1px solid var(--ink-900); font-size:11px; color:var(--ink-900)">5.8 oz</span></div>
               <p style="margin:0; font-weight:300; font-size:0.86rem; line-height:1.5; color:var(--ink-500)">An unflavored powder that mixes into water, coffee, or a smoothie.</p>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:10px">
@@ -2436,14 +2467,14 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
             </div>
           </article>
         </div>
-        <button type="button" data-car-ctl="" onClick="{{ prevSlide }}" aria-label="Previous products" style="position:absolute; left:-20px; top:38%; width:44px; height:44px; border-radius:50%; border:1px solid var(--border-subtle); background:#FBFAF6; box-shadow:var(--shadow-md); cursor:pointer; color:var(--ink-900); display:inline-flex; align-items:center; justify-content:center; transition:background 220ms var(--ease-standard)" style-hover="background:#C9A86A">
+        <button type="button" data-car-btn="prev" onClick="{{ prevSlide }}" aria-label="Previous products" style="position:absolute; left:-20px; top:38%; width:44px; height:44px; border-radius:50%; border:1px solid var(--border-subtle); background:#FBFAF6; box-shadow:var(--shadow-md); cursor:pointer; color:var(--ink-900); display:inline-flex; align-items:center; justify-content:center; transition:background 220ms var(--ease-standard)" style-hover="background:#C9A86A">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
         </button>
-        <button type="button" data-car-ctl="" onClick="{{ nextSlide }}" aria-label="Next products" style="position:absolute; right:-20px; top:38%; width:44px; height:44px; border-radius:50%; border:1px solid var(--border-subtle); background:#FBFAF6; box-shadow:var(--shadow-md); cursor:pointer; color:var(--ink-900); display:inline-flex; align-items:center; justify-content:center; transition:background 220ms var(--ease-standard)" style-hover="background:#C9A86A">
+        <button type="button" data-car-btn="next" onClick="{{ nextSlide }}" aria-label="Next products" style="position:absolute; right:-20px; top:38%; width:44px; height:44px; border-radius:50%; border:1px solid var(--border-subtle); background:#FBFAF6; box-shadow:var(--shadow-md); cursor:pointer; color:var(--ink-900); display:inline-flex; align-items:center; justify-content:center; transition:background 220ms var(--ease-standard)" style-hover="background:#C9A86A">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
         </button>
       </div>
-      <div data-car-ctl="" style="margin-top:26px; height:2px; border-radius:2px; background:var(--greige-200); overflow:hidden"><div data-car-prog="" style="height:100%; width:40%; border-radius:2px; background:#26302D; transition:width 0.25s var(--ease-standard)"></div></div>
+      <div style="margin-top:26px; height:2px; border-radius:2px; background:var(--greige-200); overflow:hidden"><div data-car-prog="" style="height:100%; width:40%; border-radius:2px; background:#26302D; transition:width 0.25s var(--ease-standard)"></div></div>
     </div>
   </section>
 
@@ -2576,10 +2607,95 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   <!-- ============ TOAST ============ -->
   <div role="status" aria-live="polite" style="position:fixed; left:50%; bottom:28px; z-index:70; transform:{{ toastTf }}; opacity:{{ toastOp }}; transition:opacity 0.35s var(--ease-standard), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); pointer-events:none; padding:12px 22px; border-radius:999px; background:#26302D; color:#F5F2EA; font-weight:500; font-size:0.88rem; box-shadow:var(--shadow-lg); white-space:nowrap">{{ toastText }}</div>
 
+  <!-- ============ PRODUCT QUICK VIEW ============ -->
+  <div onClick="{{ closeProduct }}" style="position:fixed; inset:0; z-index:84; background:rgba(20,27,23,0.5); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); opacity:{{ qvOp }}; pointer-events:{{ qvPe }}; transition:opacity 0.45s var(--ease-standard)"></div>
+  <div data-qv-panel="" role="dialog" aria-modal="true" aria-label="{{ qv.name }}" data-show="{{ qvShow }}" aria-hidden="{{ qvHidden }}" style="position:fixed; z-index:86; left:50%; top:50%; width:min(1040px, calc(100vw - 48px)); max-height:min(88vh, 900px); overflow-y:auto; overscroll-behavior:contain; border-radius:28px; background:#FBFAF6; box-shadow:0 30px 90px rgba(20,27,23,0.38); opacity:{{ qvOp }}; pointer-events:{{ qvPe }}; transition:opacity 0.4s var(--ease-standard), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)">
+    <div style="position:sticky; top:0; height:0; z-index:3; display:flex; justify-content:flex-end">
+    <button type="button" onClick="{{ closeProduct }}" aria-label="Close product details" style="margin:16px 16px 0 0; flex-shrink:0; width:40px; height:40px; border-radius:50%; border:none; cursor:pointer; background:#26302D; color:#F5F2EA; display:inline-flex; align-items:center; justify-content:center; transition:background 220ms var(--ease-standard)" style-hover="background:#C9A86A">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+    </button>
+    </div>
+    <div data-qv-grid="" style="display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 0.85fr); grid-template-areas:'img buy' 'info buy'; gap:0 36px; align-items:start; padding:72px 36px 36px">
+      <div style="grid-area:img; min-width:0">
+        <div style="aspect-ratio:1 / 0.86; border-radius:20px; background:#FFFFFF; border:1px solid var(--border-subtle); overflow:hidden; display:flex; align-items:center; justify-content:center">
+          <img src="{{ qv.imgSrc }}" alt="{{ qv.alt }}" style="width:100%; height:100%; object-fit:contain; display:block">
+        </div>
+      </div>
+      <div style="grid-area:info; min-width:0">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:22px">
+          <sc-for list="{{ qv.tagList }}" as="tg" hint-placeholder-count="3">
+            <span style="padding:5px 12px; border-radius:999px; background:var(--sage-100); font-size:0.8rem; color:var(--ink-700)">{{ tg.label }}</span>
+          </sc-for>
+        </div>
+        <p style="margin:16px 0 0; font-weight:500; font-size:0.98rem; color:var(--ink-900)">{{ qv.lead }}</p>
+        <p style="margin:10px 0 0; font-weight:300; font-size:0.95rem; line-height:1.65; color:var(--ink-700)">{{ qv.desc }}</p>
+        <div style="margin-top:22px; border-top:1px solid var(--border-subtle)">
+          <sc-if value="{{ qv.hasConditions }}" hint-placeholder-val="{{ true }}">
+            <details open="" style="border-bottom:1px solid var(--border-subtle)">
+              <summary style="display:flex; align-items:center; justify-content:space-between; padding:16px 0; font-weight:500; font-size:0.95rem; color:var(--ink-900)">Health conditions<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; padding:0 0 18px">
+                <sc-for list="{{ qv.conditionList }}" as="cd" hint-placeholder-count="2">
+                  <span style="padding:7px 14px; border-radius:999px; border:1px solid var(--border-default); background:#FFFFFF; font-size:0.86rem; color:var(--ink-700)">{{ cd.label }}</span>
+                </sc-for>
+              </div>
+            </details>
+          </sc-if>
+          <details open="" style="border-bottom:1px solid var(--border-subtle)">
+            <summary style="display:flex; align-items:center; justify-content:space-between; padding:16px 0; font-weight:500; font-size:0.95rem; color:var(--ink-900)">Ingredients<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary>
+            <div style="padding:0 0 18px">
+              <div style="font-family:var(--font-display); font-weight:500; font-size:1.45rem; color:var(--ink-900)">Supplement Facts</div>
+              <div style="display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:6px; padding-left:10px; border-left:2px solid var(--teal-700); font-size:0.8rem; color:var(--ink-500)"><span>{{ qv.serving }}</span><span>{{ qv.servings }}</span></div>
+              <div style="margin-top:14px; border-radius:12px; overflow:hidden; border:1px solid var(--border-subtle); background:#FFFFFF">
+                <div style="display:flex; justify-content:space-between; gap:16px; padding:10px 14px; background:var(--greige-100); font-weight:500; font-size:0.82rem; color:var(--ink-900)"><span>Ingredient</span><span>Amount per serving</span></div>
+                <sc-for list="{{ qv.factList }}" as="fx" hint-placeholder-count="3">
+                  <div style="display:flex; justify-content:space-between; gap:16px; padding:11px 14px; border-top:1px solid var(--border-subtle); font-size:0.88rem; color:var(--ink-700)"><span>{{ fx.name }}</span><span style="flex-shrink:0; color:var(--ink-900)">{{ fx.amount }}</span></div>
+                </sc-for>
+                <sc-if value="{{ qv.hasOther }}" hint-placeholder-val="{{ true }}">
+                  <div style="padding:11px 14px; border-top:1px solid var(--border-subtle); font-weight:300; font-size:0.85rem; line-height:1.55; color:var(--ink-700)"><strong style="font-weight:600; color:var(--ink-900)">Other ingredients:</strong> {{ qv.other }}</div>
+                </sc-if>
+              </div>
+            </div>
+          </details>
+          <details open="" style="border-bottom:1px solid var(--border-subtle)">
+            <summary style="display:flex; align-items:center; justify-content:space-between; padding:16px 0; font-weight:500; font-size:0.95rem; color:var(--ink-900)">Suggested use<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary>
+            <div style="margin:0 0 18px; padding:14px 16px; border-radius:14px; background:var(--greige-100); font-weight:300; font-size:0.9rem; line-height:1.6; color:var(--ink-700)">{{ qv.use }}</div>
+          </details>
+          <details open="" style="border-bottom:1px solid var(--border-subtle)">
+            <summary style="display:flex; align-items:center; justify-content:space-between; padding:16px 0; font-weight:500; font-size:0.95rem; color:var(--ink-900)">Warnings<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary>
+            <div style="margin:0 0 18px; padding:14px 16px; border-radius:14px; background:var(--greige-100); font-weight:300; font-size:0.9rem; line-height:1.6; color:var(--ink-700)"><strong style="font-weight:600; color:var(--ink-900)">CAUTIONS:</strong> {{ qv.warn }}</div>
+          </details>
+        </div>
+        <sc-if value="{{ qv.tested }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:22px; padding:18px 20px; border-radius:16px; border:1px solid var(--border-subtle); background:#FFFFFF">
+            <div style="display:flex; align-items:center; gap:10px; font-weight:500; font-size:0.95rem; color:var(--ink-900)"><span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:rgba(201,168,106,0.22); color:var(--teal-800)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></span>About enhanced testing</div>
+            <p style="margin:10px 0 0; font-weight:300; font-size:0.88rem; line-height:1.6; color:var(--ink-700)">Every product on Fullscript meets its quality standards. Enhanced Testing means select products are pulled directly from Fullscript&rsquo;s shelves and tested by independent labs, so what&rsquo;s on the label matches what&rsquo;s in the product.</p>
+          </div>
+        </sc-if>
+      </div>
+      <div style="grid-area:buy; align-self:stretch; min-width:0">
+        <div data-qv-buy="" style="position:sticky; top:16px; padding:24px; border-radius:20px; border:1px solid var(--border-subtle); background:#FFFFFF; box-shadow:var(--shadow-md)">
+          <sc-if value="{{ qv.tested }}" hint-placeholder-val="{{ true }}">
+            <span style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(201,168,106,0.22); font-size:0.75rem; color:var(--ink-900)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>Enhanced testing</span>
+          </sc-if>
+          <h2 style="margin:12px 0 0; font-family:var(--font-display); font-weight:500; font-size:clamp(1.6rem, 2.4vw, 2rem); line-height:1.12; color:var(--ink-900)">{{ qv.name }}</h2>
+          <div style="margin-top:4px; font-size:0.85rem; color:var(--ink-500)">{{ qv.brand }}</div>
+          <span style="display:inline-flex; margin-top:16px; padding:6px 14px; border-radius:10px; background:var(--sage-100); font-size:0.82rem; color:var(--ink-900)">{{ qv.size }}</span>
+          <div style="margin-top:16px; font-weight:600; font-size:1.3rem; color:var(--ink-900)">{{ qv.priceText }}</div>
+          <button type="button" data-id="{{ qv.id }}" onClick="{{ addFromProduct }}" style="margin-top:18px; width:100%; padding:15px; border-radius:999px; border:none; cursor:pointer; background:#26302D; color:#F5F2EA; font-family:var(--font-body); font-weight:600; font-size:0.85rem; letter-spacing:0.14em; text-transform:uppercase; transition:background 220ms var(--ease-standard), color 220ms var(--ease-standard)" style-hover="background:#C9A86A; color:#1B2420">Add to cart</button>
+          <a href="https://us.fullscript.com/s/drchapman/shop/collections/Q29sbGVjdGlvbi0zNjg3Mzc=" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal-700); text-decoration:none">View on Fullscript<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+          <sc-if value="{{ qv.hsa }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:12px; font-size:0.8rem; color:var(--ink-500)">HSA/FSA eligible</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+    <p data-qv-note="" style="margin:0; padding:0 36px 28px; font-weight:300; font-size:0.75rem; line-height:1.55; color:var(--ink-400)">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
+  </div>
+
   <!-- ============ CART DRAWER ============ -->
-  <div onClick="{{ closeCart }}" style="position:fixed; inset:0; z-index:80; background:rgba(20,27,23,0.42); backdrop-filter:blur(2px); opacity:{{ overlayOp }}; pointer-events:{{ overlayPe }}; transition:opacity 0.4s var(--ease-standard)"></div>
-  <aside data-drawer="" aria-label="Your bag" style="position:fixed; top:14px; right:14px; bottom:14px; z-index:90; width:420px; max-width:100vw; border-radius:24px; background:#FBFAF6; box-shadow:0 24px 80px rgba(20,27,23,0.35); display:flex; flex-direction:column; overflow:hidden; transform:{{ drawerTf }}; transition:transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)">
-    <div style="display:flex; align-items:center; justify-content:space-between; padding:22px 24px; border-bottom:1px solid var(--border-subtle)">
+  <div onClick="{{ closeCart }}" style="position:fixed; inset:0; z-index:80; background:rgba(20,27,23,0.42); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); opacity:{{ overlayOp }}; pointer-events:{{ overlayPe }}; transition:opacity 0.5s var(--ease-standard)"></div>
+  <aside data-drawer="" data-open="{{ drawerOpen }}" aria-label="Your bag" aria-hidden="{{ drawerHidden }}" style="position:fixed; top:14px; right:14px; bottom:14px; z-index:90; width:420px; max-width:100vw; border-radius:24px; background:#FBFAF6; box-shadow:0 24px 80px rgba(20,27,23,0.35); display:flex; flex-direction:column; overflow:hidden; transform:{{ drawerTf }}; opacity:{{ drawerOp }}; transition:transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s var(--ease-standard)">
+    <div data-dr-in="" style="display:flex; align-items:center; justify-content:space-between; padding:22px 24px; border-bottom:1px solid var(--border-subtle)">
       <h2 style="margin:0; font-family:var(--font-display); font-weight:500; font-size:1.7rem">Your <em style="color:var(--teal-700)">bag</em></h2>
       <button type="button" onClick="{{ closeCart }}" aria-label="Close bag" style="width:38px; height:38px; border-radius:50%; border:none; cursor:pointer; background:#26302D; color:#F5F2EA; display:inline-flex; align-items:center; justify-content:center; transition:background 220ms var(--ease-standard)" style-hover="background:#C9A86A">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
@@ -2587,7 +2703,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     </div>
 
     <sc-if value="{{ stepCart }}" hint-placeholder-val="{{ true }}">
-      <div style="flex:1; overflow-y:auto; padding:16px 20px; display:flex; flex-direction:column; gap:12px">
+      <div data-dr-in="" style="flex:1; overflow-y:auto; padding:16px 20px; display:flex; flex-direction:column; gap:12px">
         <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ true }}">
           <div style="margin:auto; text-align:center; padding:40px 12px">
             <div style="font-family:var(--font-display); font-style:italic; font-size:1.5rem; color:var(--ink-900)">Your bag is empty</div>
@@ -2613,7 +2729,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
           </div>
         </sc-for>
       </div>
-      <div style="padding:18px 24px 24px; border-top:1px solid var(--border-subtle); display:flex; flex-direction:column; gap:14px">
+      <div data-dr-in="" style="padding:18px 24px 24px; border-top:1px solid var(--border-subtle); display:flex; flex-direction:column; gap:14px">
         <div style="display:flex; justify-content:space-between; font-size:0.95rem"><span style="color:var(--ink-500)">Subtotal</span><span style="font-weight:600">{{ subtotal }}</span></div>
         <div style="font-weight:300; font-size:0.8rem; color:var(--ink-500)">Free shipping on orders over $75. Taxes calculated at checkout.</div>
         <button type="button" onClick="{{ goCheckout }}" disabled="{{ isEmpty }}" style="width:100%; padding:15px; border-radius:999px; border:none; cursor:pointer; background:#C9A86A; color:#1B2420; font-family:var(--font-body); font-weight:600; font-size:0.85rem; letter-spacing:0.14em; text-transform:uppercase; opacity:{{ checkoutOp }}; transition:background 220ms var(--ease-standard)" style-hover="background:#D8BC85">Checkout</button>
@@ -2657,17 +2773,20 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.products = {
-      d3: { name: 'Vitamin D3 5000 + K', price: 29.99, unit: '60 softgels', img: '/assets/site/d3ec1049e3427dbb.jpg' },
-      optimag: { name: 'OptiMag Neuro (Magnesium)', price: 59.99, unit: '90 capsules', img: '/assets/site/8dc6437f9f8d3e83.jpg' },
-      mitopure: { name: 'Cellular Longevity PRO, Mitopure (Urolithin A)', price: 125.99, unit: '60 capsules', img: '/assets/site/ddf8b81b4815e321.jpg' },
-      omega: { name: 'Ultimate Omega Mini', price: 36.99, unit: '60 softgels', img: '/assets/site/384e9acea88b62dd.jpg' },
-      creatine: { name: 'Creatine + Collagen, Unflavored', price: 32.99, unit: '5.8 oz', img: '/assets/site/4bfa87643fcb4d4e.jpg' },
+      d3: { name: "Vitamin D3 5000 + K", price: 29.99, unit: "60 softgels", img: "/assets/site/a431485251b35956.jpg" },
+      optimag: { name: "OptiMag Neuro (Magnesium)", price: 59.99, unit: "90 capsules", img: "/assets/site/4fc39552c03f23c9.jpg" },
+      mitopure: { name: "Cellular Longevity PRO, Mitopure (Urolithin A)", price: 125.99, unit: "60 capsules", img: "/assets/site/61bd9ff0f291f43b.jpg" },
+      omega: { name: "Ultimate Omega Mini", price: 36.99, unit: "60 softgels", img: "/assets/site/14af726c4f8a1746.jpg" },
+      creatine: { name: "Creatine + Collagen, Unflavored", price: 32.99, unit: "5.8 oz", img: "/assets/site/19b69fb459a3ccfe.jpg" },
       serum: { name: 'Hydrating Peptide Serum', price: 68, unit: '30 ml', img: '/assets/site/12fdbe08eae95516.jpg' },
       bundle: { name: 'Daily Foundations Bundle', price: 95, unit: 'D3 + K2, Omega-3, Magnesium', img: '/assets/site/05e6d042361ebe5e.jpg' }
     };
-    this.state = { loaded: false, cart: {}, order: [], drawer: false, step: 'cart', toast: '', toastOn: false };
+    // Quick-view details. Vitamin D3: from Dr. Chapman’s Fullscript listing; the rest: from each product’s label.
+    this.details = {"d3": {"id": "d3", "name": "Vitamin D3 5000 + K", "brand": "Metagenics", "size": "60 softgels", "priceText": "$29.99", "imgSrc": "/assets/site/a431485251b35956.jpg", "alt": "Vitamin D3 5000 + K by Metagenics", "tested": true, "hsa": true, "lead": "High Potency, Bioactive Vitamin D with Vitamin K.", "desc": "D3 5,000 + K provides 5,000 IU per softgel of vitamin D (as D3), designed for greater absorption. This high potency formula also includes bioavailable forms of vitamin K2 (menaquinone-7) to complement vitamin D.", "tagList": [{"label": "Gluten free"}, {"label": "Dairy free"}, {"label": "Non-GMO"}, {"label": "Certified B Corporation®"}], "hasConditions": true, "conditionList": [{"label": "Bone support"}, {"label": "Cardiometabolic health"}, {"label": "Cardiovascular support"}, {"label": "Musculoskeletal health & sport/exercise"}], "serving": "Serving size: 1 softgel", "servings": "Servings per container: 60", "factList": [{"name": "Menaquinone 7", "amount": "90 mcg"}, {"name": "Vitamin D", "amount": "5000 IU"}, {"name": "Vitamin K", "amount": "20 mcg"}], "hasOther": true, "other": "Olive oil, gelatin, glycerin, beeswax, water, annatto extract (color), medium-chain triglyceride oil, and d-alpha tocopherol (antioxidant).", "use": "Take one softgel daily or as directed by your healthcare practitioner. Do not exceed recommended dosage unless directed by your healthcare practitioner.", "warn": "Consult your healthcare practitioner prior to use if you are pregnant, nursing, taking medication, or have a medical condition. Keep out of reach of children. Do not use if seal is broken or missing."}, "optimag": {"id": "optimag", "name": "OptiMag Neuro (Magnesium)", "brand": "XYMOGEN", "size": "90 capsules", "priceText": "$59.99", "imgSrc": "/assets/site/4fc39552c03f23c9.jpg", "alt": "OptiMag Neuro (Magnesium) by XYMOGEN", "tested": true, "hsa": false, "lead": "Contains patented magnesium for the brain.*", "desc": "OptiMag Neuro delivers Magtein® magnesium L-threonate, a patented form of magnesium, in vegetarian capsules from XYMOGEN’s Professional Formulas line.", "tagList": [{"label": "Vegetarian capsules"}, {"label": "Professional formula"}], "hasConditions": false, "conditionList": [], "serving": "90 vegetarian capsules", "servings": "", "factList": [{"name": "Magnesium (as Magtein® magnesium L-threonate)", "amount": "See label"}], "hasOther": false, "other": "", "use": "Use as directed on the label or by your healthcare practitioner.", "warn": "Consult your healthcare practitioner prior to use if you are pregnant, nursing, taking medication, or have a medical condition. Keep out of reach of children."}, "mitopure": {"id": "mitopure", "name": "Cellular Longevity PRO, Mitopure (Urolithin A)", "brand": "Timeline", "size": "60 capsules", "priceText": "$125.99", "imgSrc": "/assets/site/61bd9ff0f291f43b.jpg", "alt": "Cellular Longevity PRO, Mitopure (Urolithin A) by Timeline", "tested": true, "hsa": false, "lead": "Muscle strength, immune fitness and mitochondrial renewal.*", "desc": "Cellular Longevity PRO delivers 1,000 mg of Mitopure® Urolithin A, Timeline’s highest dose, in vegan capsules.", "tagList": [{"label": "Vegan capsules"}], "hasConditions": false, "conditionList": [], "serving": "60 vegan capsules", "servings": "", "factList": [{"name": "Urolithin A (as Mitopure®)", "amount": "1000 mg"}], "hasOther": false, "other": "", "use": "Use as directed on the label or by your healthcare practitioner.", "warn": "Consult your healthcare practitioner prior to use if you are pregnant, nursing, taking medication, or have a medical condition. Keep out of reach of children."}, "omega": {"id": "omega", "name": "Ultimate Omega Mini", "brand": "Nordic Naturals", "size": "60 softgels", "priceText": "$36.99", "imgSrc": "/assets/site/14af726c4f8a1746.jpg", "alt": "Ultimate Omega Mini by Nordic Naturals", "tested": false, "hsa": false, "lead": "High-strength omega-3s for heart, brain and immune health.*", "desc": "Ultimate Omega Minis give 1,120 mg of omega-3s in two strawberry-flavored mini soft gels, a smaller size that is easier to swallow.", "tagList": [{"label": "Strawberry flavor"}, {"label": "Mini soft gels"}], "hasConditions": false, "conditionList": [], "serving": "Serving size: 2 mini soft gels", "servings": "Servings per container: 30", "factList": [{"name": "Total omega-3s", "amount": "1120 mg"}], "hasOther": false, "other": "", "use": "Use as directed on the label or by your healthcare practitioner.", "warn": "Consult your healthcare practitioner prior to use if you are pregnant, nursing, taking medication, or have a medical condition. Keep out of reach of children."}, "creatine": {"id": "creatine", "name": "Creatine + Collagen, Unflavored", "brand": "Ancient Nutrition", "size": "5.8 oz", "priceText": "$32.99", "imgSrc": "/assets/site/19b69fb459a3ccfe.jpg", "alt": "Creatine + Collagen, Unflavored by Ancient Nutrition", "tested": false, "hsa": false, "lead": "Whole food dietary supplement.", "desc": "Creatine + Collagen pairs creatine monohydrate with collagen in an unflavored powder that mixes into water, coffee, or a smoothie.", "tagList": [{"label": "Unflavored"}, {"label": "Powder"}], "hasConditions": false, "conditionList": [], "serving": "Net wt. 5.8 oz (165 g)", "servings": "", "factList": [{"name": "Creatine (as creatine monohydrate)", "amount": "See label"}, {"name": "Collagen", "amount": "See label"}], "hasOther": false, "other": "", "use": "Use as directed on the label or by your healthcare practitioner.", "warn": "Consult your healthcare practitioner prior to use if you are pregnant, nursing, taking medication, or have a medical condition. Keep out of reach of children."}};
+    this.state = { loaded: false, cart: {}, order: [], drawer: false, step: 'cart', toast: '', toastOn: false, qv: null };
     const idOf = e => e.currentTarget.getAttribute('data-id');
     this.addToCart = e => {
+      if (e.stopPropagation) e.stopPropagation();
       const id = idOf(e);
       this.setState(s => {
         const cart = Object.assign({}, s.cart); const order = s.order.includes(id) ? s.order : s.order.concat(id);
@@ -2680,6 +2799,18 @@ class Component extends DCLogic {
     this.incQty = e => { const id = idOf(e); this.setState(s => { const cart = Object.assign({}, s.cart); cart[id] = (cart[id] || 0) + 1; return { cart }; }); };
     this.decQty = e => { const id = idOf(e); this.setState(s => { const cart = Object.assign({}, s.cart); cart[id] = Math.max(0, (cart[id] || 0) - 1); const order = cart[id] ? s.order : s.order.filter(x => x !== id); if (!cart[id]) delete cart[id]; return { cart, order }; }); };
     this.removeItem = e => { const id = idOf(e); this.setState(s => { const cart = Object.assign({}, s.cart); delete cart[id]; return { cart, order: s.order.filter(x => x !== id) }; }); };
+    this.openProduct = e => {
+      const id = idOf(e); if (!this.details[id]) return;
+      this.lastFocus = e.currentTarget; this.setState({ qv: id });
+      document.documentElement.style.overflow = 'hidden';
+      clearTimeout(this.qvT); this.qvT = setTimeout(() => { const b = document.querySelector('[data-qv-panel] button'); if (b) b.focus({ preventScroll: true }); const pn = document.querySelector('[data-qv-panel]'); if (pn) { pn.scrollTop = 0; pn.querySelectorAll('details').forEach(d => { d.open = true; }); } }, 30);
+    };
+    this.closeProduct = () => { if (!this.state.qv) return; this.setState({ qv: null }); document.documentElement.style.overflow = ''; if (this.lastFocus) this.lastFocus.focus({ preventScroll: true }); };
+    this.addFromProduct = e => { const id = idOf(e); this.closeProduct(); this.addToCart({ currentTarget: { getAttribute: () => id } }); };
+    this.onKey = e => {
+      if (e.key === 'Escape') { if (this.state.qv) this.closeProduct(); else if (this.state.drawer) this.closeCart(); }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.hasAttribute && e.target.hasAttribute('data-pcard')) { e.preventDefault(); this.openProduct({ currentTarget: e.target }); }
+    };
     this.openCart = () => this.setState({ drawer: true, step: this.state.step === 'done' ? 'cart' : this.state.step });
     this.closeCart = () => this.setState({ drawer: false });
     this.goCheckout = () => { if (this.state.order.length) this.setState({ step: 'checkout' }); };
@@ -2703,6 +2834,7 @@ class Component extends DCLogic {
     this.onScroll = () => this.tick();
     window.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('resize', this.onScroll, { passive: true });
+    document.addEventListener('keydown', this.onKey);
     const car = document.querySelector('[data-carousel]');
     if (car) { this.car = car; car.addEventListener('scroll', this.onScroll, { passive: true }); }
     this.tick();
@@ -2775,13 +2907,16 @@ class Component extends DCLogic {
       const vis = this.car.clientWidth / this.car.scrollWidth;
       const p = max > 0 ? this.car.scrollLeft / max : 1;
       if (prog) prog.style.width = ((vis + (1 - vis) * p) * 100).toFixed(1) + '%';
+      const bp = document.querySelector('[data-car-btn="prev"]'), bn = document.querySelector('[data-car-btn="next"]');
+      if (bp) { const off = this.car.scrollLeft < 4; bp.style.opacity = off ? '0.35' : '1'; bp.style.pointerEvents = off ? 'none' : 'auto'; }
+      if (bn) { const off = this.car.scrollLeft > max - 4; bn.style.opacity = off ? '0.35' : '1'; bn.style.pointerEvents = off ? 'none' : 'auto'; }
     }
   }
 
   componentWillUnmount() {
     clearTimeout(this.raf);
     (this.timers || []).forEach(clearTimeout); clearTimeout(this.toastT); clearTimeout(this.openT);
-    window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll);
+    window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); document.removeEventListener('keydown', this.onKey); clearTimeout(this.qvT);
     if (this.car) this.car.removeEventListener('scroll', this.onScroll);
   }
 
@@ -2791,13 +2926,18 @@ class Component extends DCLogic {
     const sub = items.reduce((a, it) => a + this.products[it.id].price * it.qty, 0);
     const ship = sub >= 75 || sub === 0 ? 0 : 6.95;
     const count = items.reduce((a, it) => a + it.qty, 0);
+    if (s.qv) this.qvLast = s.qv;
+    const qv = this.details[this.qvLast || 'd3'];
     return {
       loaderTf: s.loaded ? 'translateY(-100%)' : 'translateY(0)', loaderPe: s.loaded ? 'none' : 'auto',
+      qv, qvOp: s.qv ? 1 : 0, qvPe: s.qv ? 'auto' : 'none', qvHidden: s.qv ? 'false' : 'true',
+      qvShow: s.qv ? '1' : '0',
+      openProduct: this.openProduct, closeProduct: this.closeProduct, addFromProduct: this.addFromProduct,
       cartItems: items, cartCount: count, hasItems: count > 0, isEmpty: items.length === 0,
       subtotal: fmt(sub), shipping: ship ? fmt(ship) : 'Free', total: fmt(sub + ship),
       checkoutOp: items.length ? 1 : 0.5,
       stepCart: s.step === 'cart', stepCheckout: s.step === 'checkout', stepDone: s.step === 'done',
-      drawerTf: s.drawer ? 'translateX(0)' : 'translateX(calc(100% + 40px))',
+      drawerTf: s.drawer ? 'translateX(0)' : 'translateX(calc(100% + 40px))', drawerOp: s.drawer ? 1 : 0, drawerOpen: s.drawer ? '1' : '0', drawerHidden: s.drawer ? 'false' : 'true',
       overlayOp: s.drawer ? 1 : 0, overlayPe: s.drawer ? 'auto' : 'none',
       toastText: s.toast, toastOp: s.toastOn ? 1 : 0, toastTf: s.toastOn ? 'translate(-50%, 0)' : 'translate(-50%, 16px)',
       addToCart: this.addToCart, incQty: this.incQty, decQty: this.decQty, removeItem: this.removeItem,
