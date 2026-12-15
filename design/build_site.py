@@ -584,8 +584,7 @@ def build_store(src, out, url):
 
     # Links: other pages by clean URL; appointment links go to the
     # homepage's "Start your wellness journey" survey.
-    sub('href="TBWI-Home.html#treatments"', 'href="/#treatments"', 1)
-    sub('href="TBWI-Home.html"', 'href="/"', 2)
+    sub('href="TBWI-Home.html"', 'href="/"', 3)
     sub('href="TBWI-Privacy-Policy.html"', 'href="/privacy-policy"', 1)
     sub('href="TBWI-Medical-Disclaimer.html"', 'href="/medical-disclaimer"', 1)
     sub('href="%s" target="_blank" rel="noopener"' % JOTFORM_URL, 'href="/#book"', 2)
