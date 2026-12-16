@@ -36,6 +36,16 @@
       "source": "/TBWI-Thank-You.html",
       "destination": "/thank-you",
       "permanent": true
+    },
+    {
+      "source": "/checkout",
+      "destination": "/store",
+      "permanent": false
+    },
+    {
+      "source": "/order-confirmation",
+      "destination": "/store",
+      "permanent": false
     }
   ],
   "headers": [
